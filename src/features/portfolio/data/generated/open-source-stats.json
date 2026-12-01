@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T15:27:25.081Z",
+  "generatedAt": "2026-12-01T22:38:24.523Z",
   "summary": {
     "qualifiedRepoCount": 2,
     "mergedPrs": 132
@@ -8,13 +8,13 @@
     {
       "repo": "t8y2/dbx",
       "url": "https://github.com/t8y2/dbx",
-      "stars": 31938,
+      "stars": 32096,
       "mergedPrs": 131
     },
     {
       "repo": "binaricat/Netcatty",
       "url": "https://github.com/binaricat/Netcatty",
-      "stars": 7720,
+      "stars": 7745,
       "mergedPrs": 1
     }
   ]
