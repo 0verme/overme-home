@@ -103,6 +103,16 @@ export function RootDocument({
         <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
       )}
 
+      {/* Umami 自托管统计（家里 NAS，stats.overme.cn）：无 cookie、
+          无需同意横幅；defer 加载，NAS 离线也不挡页面渲染。
+          data-domains 限定正式域名，本地/预览环境不污染数据。 */}
+      <Script
+        defer
+        src="https://stats.overme.cn/script.js"
+        data-website-id="0df2b2c1-2d89-4d4a-8abd-6331da3e27dd"
+        data-domains="overme.cn,www.overme.cn,blog.overme.cn"
+      />
+
       <body>
         <Providers>
           <NuqsAdapter>{children}</NuqsAdapter>
