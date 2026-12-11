@@ -5,16 +5,7 @@ import { remark } from "remark"
 import remarkGfm from "remark-gfm"
 import { describe, expect, it } from "vitest"
 
-import {
-  findNeighbour,
-  getAllDocs,
-  getBlogPost,
-  getBlogPosts,
-  getComponentDoc,
-  getComponentDocs,
-  getDocBySlug,
-  getDocsByCategory,
-} from "./documents"
+import { findNeighbour, getBlogPost, getBlogPosts } from "./documents"
 
 const slugs = [
   "ai-only-interprets-ledger-actions",
@@ -79,34 +70,9 @@ describe("localized document content", () => {
       "Why I Write ‘见远而行’"
     )
     expect(getBlogPost("react-wheel-picker", "en")).toBeUndefined()
-    expect(getComponentDoc("hello-world")).toBeUndefined()
     expect(getBlogPost("missing-post", "zh")).toBeUndefined()
-    expect(getDocBySlug("missing-post")).toBeUndefined()
-  })
-
-  it("keeps legacy consumers on the Chinese blog and unchanged component collection", () => {
-    const components = getComponentDocs()
-    const all = getAllDocs()
-
     expect(getBlogPosts()).toEqual(getBlogPosts("zh"))
-    expect(getDocBySlug("hello-world")).toEqual(
-      getBlogPost("hello-world", "zh")
-    )
-    expect(getDocBySlug("react-wheel-picker")).toEqual(
-      getComponentDoc("react-wheel-picker")
-    )
-    expect(getComponentDoc("react-wheel-picker")?.metadata.category).toBe(
-      "components"
-    )
-    expect(components.length).toBeGreaterThan(0)
-    expect(all).toHaveLength(components.length + getBlogPosts("zh").length)
-    expect(all.some((doc) => doc.metadata.locale === "en")).toBe(false)
-    expect(getDocsByCategory("blog")).toEqual(getBlogPosts("zh"))
-    expect(getDocsByCategory("components")).toEqual(components)
-    expect(getDocBySlug("uptime-kuma")).toBeUndefined()
-    expect(
-      getDocBySlug("tips-for-creating-beautiful-image-borders")
-    ).toBeUndefined()
+    expect(getBlogPost("uptime-kuma", "zh")).toBeUndefined()
   })
 
   it("preserves publication and update dates without redating the new translation", () => {

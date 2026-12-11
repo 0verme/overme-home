@@ -3,12 +3,7 @@
 import { LoaderIcon } from "lucide-react"
 
 import { formatDate, type Locale } from "@/lib/i18n"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { Activity } from "@/registry/components/contribution-graph"
+import type { Activity } from "@/components/ui/contribution-graph"
 import {
   ContributionGraph,
   ContributionGraphBlock,
@@ -16,7 +11,12 @@ import {
   ContributionGraphFooter,
   ContributionGraphLegend,
   ContributionGraphTotalCount,
-} from "@/registry/components/contribution-graph"
+} from "@/components/ui/contribution-graph"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
 export function GitHubContributionGraph({

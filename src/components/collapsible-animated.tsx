@@ -2,17 +2,17 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from "react"
 
+import type {
+  ChevronsUpDownIconHandle,
+  ChevronsUpDownIconProps,
+} from "@/components/ui/chevrons-up-down-icon"
+import { ChevronsUpDownIcon } from "@/components/ui/chevrons-up-down-icon"
 import { Collapsible as CollapsibleRoot } from "@/components/ui/collapsible"
 import type {
   ChevronDownIconHandle,
   ChevronDownIconProps,
 } from "@/components/animated-icons/chevron-down-icon"
 import { ChevronDownIcon } from "@/components/animated-icons/chevron-down-icon"
-import type {
-  ChevronsUpDownIconHandle,
-  ChevronsUpDownIconProps,
-} from "@/registry/components/chevrons-up-down-icon"
-import { ChevronsUpDownIcon } from "@/registry/components/chevrons-up-down-icon"
 
 type CollapsibleContextType = {
   open: boolean

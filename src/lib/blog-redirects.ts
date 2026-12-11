@@ -65,15 +65,6 @@ export const blogRedirects = BLOG_MIGRATION.filter(
   permanent: true,
 }))
 
-export const inheritedArticleRedirects = [
-  "uptime-kuma",
-  "tips-for-creating-beautiful-image-borders",
-].map((slug) => ({
-  source: `/blog/${slug}`,
-  destination: `https://chanhdai.com/blog/${slug}`,
-  permanent: true,
-}))
-
 export function legacyTagRedirect(
   request: Request,
   slug: string,

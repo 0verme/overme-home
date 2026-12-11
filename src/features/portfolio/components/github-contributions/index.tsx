@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 
 import type { Locale } from "@/lib/i18n"
-import type { Activity } from "@/registry/components/contribution-graph"
+import type { Activity } from "@/components/ui/contribution-graph"
 import { getGitHubContributions } from "@/features/portfolio/data/github-contributions"
 
 import { Panel } from "../panel"

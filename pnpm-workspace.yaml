@@ -2,7 +2,6 @@ allowBuilds:
   core-js: false
   msw: false
   protobufjs: false
-  puppeteer: false
   sharp: false
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
@@ -10,7 +9,6 @@ minimumReleaseAgeExclude:
   - cn
   - '@shadcn/*'
   - '@base-ui/*'
-  - '@ncdai/*'
   - '@types/react-dom@19.2.5'
   - '@next/env@16.3.3'
   - '@next/eslint-plugin-next@16.3.3'

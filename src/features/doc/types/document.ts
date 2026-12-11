@@ -15,12 +15,8 @@ export type DocMetadata = {
    * Use an absolute URL or a path under /public. Recommended size: 1200x630.
    */
   image?: string
-  /**
-   * Category identifier, derived from the doc's content subfolder
-   * (e.g. `content/components/*` → "components"). Not declared in frontmatter;
-   * injected when docs are read. Used for filtering (see getDocsByCategory).
-   */
-  category?: string
+  /** Assigned to localized blog posts by the content loader. */
+  category?: "blog"
   /**
    * Flag to show a "New" badge/highlight in the UI.
    */
@@ -30,10 +26,6 @@ export type DocMetadata = {
    * Flag to feature the post on the homepage.
    */
   pinned?: boolean
-  /**
-   * Set to `false` to hide the ad unit on the doc page. Ads show by default.
-   */
-  ads?: boolean
   /**
    * Post creation date as an ISO date string (e.g. YYYY-MM-DD). Used for sorting.
    */
@@ -51,15 +43,4 @@ export type Doc = {
   slug: string
   /** MDX content body without frontmatter. */
   content: string
-}
-
-/**
- * Minimal doc data for client components that don't need the full content.
- * Reduces serialization overhead and bundle size.
- */
-export type DocPreview = {
-  slug: string
-  title: string
-  category?: string
-  href?: string
 }

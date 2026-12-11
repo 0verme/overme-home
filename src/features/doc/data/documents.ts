@@ -6,10 +6,7 @@ import matter from "gray-matter"
 import type { Locale } from "@/lib/i18n"
 import type { Doc, DocMetadata } from "@/features/doc/types/document"
 
-export const BLOG_CATEGORY = "blog"
-export const COMPONENTS_CATEGORY = "components"
-
-const CONTENT_PATH = "src/features/doc/content"
+const CONTENT_PATH = "src/features/doc/content/blog"
 
 function parseFrontmatter(fileContent: string) {
   const file = matter(fileContent)
@@ -29,13 +26,9 @@ function readMDXFile(filePath: string) {
   return parseFrontmatter(rawContent)
 }
 
-function readCategory(category: string, locale?: Locale): Doc[] {
-  const relativePath = locale
-    ? `${CONTENT_PATH}/${category}/${locale}`
-    : `${CONTENT_PATH}/${category}`
-  const directory = locale
-    ? path.join(process.cwd(), "src/features/doc/content", category, locale)
-    : path.join(process.cwd(), "src/features/doc/content", category)
+function readBlog(locale: Locale): Doc[] {
+  const relativePath = `${CONTENT_PATH}/${locale}`
+  const directory = path.join(process.cwd(), relativePath)
 
   return getMDXFiles(directory).map((file) => {
     const { metadata, content } = readMDXFile(path.join(directory, file))
@@ -43,8 +36,8 @@ function readCategory(category: string, locale?: Locale): Doc[] {
     return {
       metadata: {
         ...metadata,
-        category,
-        ...(locale ? { locale } : {}),
+        category: "blog",
+        locale,
         sourcePath: `${relativePath}/${file}`,
       },
       slug: path.basename(file, path.extname(file)),
@@ -64,45 +57,13 @@ function sortBlogPosts(docs: Doc[]): Doc[] {
   return docs.sort(compareCreatedAt)
 }
 
-function sortDocs(docs: Doc[]): Doc[] {
-  return docs.sort((a, b) => {
-    if (a.metadata.pinned && !b.metadata.pinned) return -1
-    if (!a.metadata.pinned && b.metadata.pinned) return 1
-
-    return compareCreatedAt(a, b)
-  })
-}
-
 /** Blog slugs are unique within a locale, rather than across every document. */
 export const getBlogPosts = cache((locale: Locale = "zh") => {
-  return sortBlogPosts(readCategory(BLOG_CATEGORY, locale))
+  return sortBlogPosts(readBlog(locale))
 })
 
 export function getBlogPost(slug: string, locale: Locale = "zh") {
   return getBlogPosts(locale).find((doc) => doc.slug === slug)
-}
-
-export const getComponentDocs = cache(() => {
-  return sortDocs(readCategory(COMPONENTS_CATEGORY))
-})
-
-export function getComponentDoc(slug: string) {
-  return getComponentDocs().find((doc) => doc.slug === slug)
-}
-
-/** Legacy consumers receive the default-language blog and component docs. */
-export const getAllDocs = cache(() => {
-  return sortDocs([...getBlogPosts("zh"), ...getComponentDocs()])
-})
-
-export function getDocBySlug(slug: string) {
-  return getBlogPost(slug, "zh") ?? getComponentDoc(slug)
-}
-
-export function getDocsByCategory(category: string) {
-  if (category === BLOG_CATEGORY) return getBlogPosts("zh")
-
-  return getAllDocs().filter((doc) => doc.metadata.category === category)
 }
 
 export function findNeighbour(docs: Doc[], slug: string) {

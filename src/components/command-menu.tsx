@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { useRouter } from "@bprogress/next/app"
 import {
-  BookmarkIcon,
   CornerDownLeftIcon,
   FileTextIcon,
   HomeIcon,
@@ -27,41 +26,24 @@ import {
   CommandList,
   CommandShortcut,
 } from "@/components/ui/command"
-import { trackBookmarkClick } from "@/features/bookmark/lib/analytics"
-import { getBookmarkExternalHref } from "@/features/bookmark/lib/bookmark-link"
-import type { BookmarkPreview } from "@/features/bookmark/types"
-import { ComponentIcon } from "@/features/doc/components/component-icon"
-import type { DocPreview } from "@/features/doc/types/document"
+import type { SearchEntry } from "@/features/blog/lib/search-entries"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
-import { GridViewIcon, NewsIcon, ReactIcon, SearchIcon } from "./icons"
+import { NewsIcon, SearchIcon } from "./icons"
 import { Button } from "./ui/button"
 import { Kbd, KbdGroup } from "./ui/kbd"
 
-type CommandKind =
-  | "command"
-  | "page"
-  | "link"
-  | "component"
-  | "block"
-  | "bookmark"
+type CommandKind = "command" | "page" | "link"
 
 type CommandLinkItem = {
   title: string
   href: string
   kind: CommandKind
   icon?: React.ReactElement
-  iconImage?: string
   shortcut?: string
   keywords?: string[]
   openInNewTab?: boolean
-}
-
-type BlockItem = {
-  name: string
-  description: string
-  categories: string[]
 }
 
 const MENU_LINKS: CommandLinkItem[] = [
@@ -71,20 +53,6 @@ const MENU_LINKS: CommandLinkItem[] = [
     kind: "page",
     icon: <HomeIcon />,
     shortcut: "GH",
-  },
-  {
-    title: "Components",
-    href: "/components",
-    kind: "page",
-    icon: <ReactIcon />,
-    shortcut: "GC",
-  },
-  {
-    title: "Blocks",
-    href: "/blocks",
-    kind: "page",
-    icon: <GridViewIcon />,
-    shortcut: "GB",
   },
   {
     title: "Blog",
@@ -121,14 +89,10 @@ const OTHER_LINK_ITEMS: CommandLinkItem[] = [
 ]
 
 export function CommandMenu({
-  docs,
-  blocks,
-  bookmarks,
+  posts,
   enabledHotkeys = false,
 }: {
-  docs: DocPreview[]
-  blocks: BlockItem[]
-  bookmarks: BookmarkPreview[]
+  posts: SearchEntry[]
   enabledHotkeys?: boolean
 }) {
   const router = useRouter()
@@ -203,122 +167,16 @@ export function CommandMenu({
     [click, setTheme]
   )
 
-  const components = useMemo(
-    () =>
-      docs
-        .filter((doc) => doc.category === "components")
-        .sort((a, b) =>
-          a.title.localeCompare(b.title, "en", {
-            sensitivity: "base",
-          })
-        ),
-    [docs]
-  )
-
-  const componentsGroup = useMemo(() => {
-    if (!components || components.length === 0) {
-      return null
-    }
-
-    return (
-      <CommandGroup heading="Components">
-        {components.map((component) => {
-          return (
-            <CommandMenuItem
-              key={component.slug}
-              keywords={["component"]}
-              onHighlight={() => {
-                setSelectedCommandKind("component")
-              }}
-              onSelect={() => {
-                handleOpenLink(`/components/${component.slug}`)
-              }}
-            >
-              <ComponentIcon slug={component.slug} />
-              <p className="line-clamp-1">{component.title}</p>
-            </CommandMenuItem>
-          )
-        })}
-      </CommandGroup>
-    )
-  }, [components, handleOpenLink])
-
-  const blocksGroup = useMemo(() => {
-    if (!blocks || blocks.length === 0) {
-      return null
-    }
-
-    return (
-      <CommandGroup heading="Blocks">
-        {blocks.map((block) => {
-          return (
-            <CommandMenuItem
-              key={block.name}
-              keywords={["block"]}
-              onHighlight={() => {
-                setSelectedCommandKind("block")
-              }}
-              onSelect={() => {
-                handleOpenLink(`/blocks/${block.categories[0]}/${block.name}`)
-              }}
-            >
-              <GridViewIcon />
-              <p className="line-clamp-1">{block.description}</p>
-              <span className="ml-auto font-mono text-xs font-normal text-muted-foreground tabular-nums max-sm:hidden">
-                {block.name}
-              </span>
-            </CommandMenuItem>
-          )
-        })}
-      </CommandGroup>
-    )
-  }, [blocks, handleOpenLink])
-
   const blogLinks = useMemo(
     () =>
-      docs
-        .filter((doc) => doc.category === "blog")
-        .map<CommandLinkItem>((doc) => ({
-          title: doc.title,
-          href: `/blog/${doc.slug}`,
-          kind: "page",
-          keywords: ["blog"],
-        })),
-    [docs]
+      posts.map<CommandLinkItem>((post) => ({
+        title: post.title,
+        href: post.href,
+        kind: "page",
+        keywords: ["blog", post.description ?? ""],
+      })),
+    [posts]
   )
-
-  const bookmarksGroup = useMemo(() => {
-    if (!bookmarks || bookmarks.length === 0) {
-      return null
-    }
-
-    return (
-      <CommandGroup heading="Bookmarks">
-        {bookmarks.map((bookmark) => {
-          return (
-            <CommandMenuItem
-              key={bookmark.url}
-              keywords={["bookmark"]}
-              onHighlight={() => {
-                setSelectedCommandKind("bookmark")
-              }}
-              onSelect={() => {
-                trackBookmarkClick({
-                  url: bookmark.url,
-                  surface: "palette",
-                })
-
-                handleOpenLink(getBookmarkExternalHref(bookmark.url), true)
-              }}
-            >
-              <BookmarkIcon />
-              <p className="line-clamp-1">{bookmark.title}</p>
-            </CommandMenuItem>
-          )
-        })}
-      </CommandGroup>
-    )
-  }, [bookmarks, handleOpenLink])
 
   const handleLinkHighlight = useCallback((link: CommandLinkItem) => {
     setSelectedCommandKind(link.kind)
@@ -356,10 +214,6 @@ export function CommandMenu({
               onLinkSelect={handleOpenLink}
             />
 
-            {componentsGroup}
-
-            {blocksGroup}
-
             <CommandLinkGroup
               heading="Blog"
               links={blogLinks}
@@ -367,8 +221,6 @@ export function CommandMenu({
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
-
-            {bookmarksGroup}
 
             <CommandLinkGroup
               heading="Social Links"
@@ -534,15 +386,7 @@ function CommandLinkGroup({
             onHighlight={() => onLinkHighlight(link)}
             onSelect={() => onLinkSelect(link.href, link.openInNewTab)}
           >
-            {link?.iconImage ? (
-              <img
-                className="size-4 rounded-sm"
-                src={link.iconImage}
-                alt={link.title}
-              />
-            ) : (
-              icon
-            )}
+            {icon}
 
             <p className="line-clamp-1">{link.title}</p>
 
@@ -562,9 +406,6 @@ const ENTER_ACTION_LABELS: Record<CommandKind, string> = {
   command: "Run command",
   page: "Go to page",
   link: "Open link",
-  component: "Go to component",
-  block: "Go to block",
-  bookmark: "Open bookmark",
 }
 
 function CommandMenuFooter({
