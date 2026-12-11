@@ -3,7 +3,7 @@
 import { useRef } from "react"
 import { useInView, usePageInView, useReducedMotion } from "motion/react"
 
-import { TextFlip } from "@/registry/components/text-flip"
+import { TextFlip } from "@/components/ui/text-flip"
 
 export function FlipSentences({
   children,

@@ -82,17 +82,6 @@ export function RootDocument({
             `,
           }}
         />
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                var value = localStorage.getItem('sidebarOpen');
-                document.documentElement.dataset.sidebarOpen = JSON.parse(value || 'true');
-              } catch(_) {}
-            `,
-          }}
-        />
         <JsonLdScript data={getWebSiteJsonLd()} />
         <JsonLdScript
           data={{ "@context": "https://schema.org", ...personJsonLd }}

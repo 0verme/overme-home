@@ -13,8 +13,7 @@ import {
   type Locale,
 } from "@/lib/i18n"
 import { ThemeToggle } from "@/components/theme-toggle"
-
-export type SearchEntry = { title: string; description?: string; href: string }
+import type { SearchEntry } from "@/features/blog/lib/search-entries"
 
 export function PersonalNavigation({
   locale,

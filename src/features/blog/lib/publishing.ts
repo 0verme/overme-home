@@ -45,7 +45,7 @@ export function renderBlogIndex(locale: Locale) {
 
 export function renderLlmsIndex(locale: Locale) {
   const t = dictionaries[locale]
-  return `# 0verme · ${locale === "zh" ? "见远而行" : "Horizon Joins Journey"}\n\n${t.description}\n\n- [${t.home}](${SITE_INFO.url}${homePath(locale)})\n- [${t.about}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/about.md)\n- [${t.work}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/projects.md)\n- [${t.blog}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/blog.md)\n- [${t.subscribe}](${SITE_INFO.url}${blogPath(locale)}/rss)\n- [Components](${SITE_INFO.url}/components.md)\n- [Blocks](${SITE_INFO.url}/blocks.md)\n\n${renderBlogIndex(locale)}\n\nSite source: https://github.com/0verme/overme-home\nBased on https://github.com/ncdai/chanhdai.com (MIT).\n`
+  return `# 0verme · ${locale === "zh" ? "见远而行" : "Horizon Joins Journey"}\n\n${t.description}\n\n- [${t.home}](${SITE_INFO.url}${homePath(locale)})\n- [${t.about}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/about.md)\n- [${t.work}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/projects.md)\n- [${t.blog}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/blog.md)\n- [${t.subscribe}](${SITE_INFO.url}${blogPath(locale)}/rss)\n\n${renderBlogIndex(locale)}\n\nSite source: https://github.com/0verme/overme-home\nBased on https://github.com/ncdai/chanhdai.com (MIT).\n`
 }
 
 export function renderBlogRss(locale: Locale) {

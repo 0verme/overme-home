@@ -8,17 +8,16 @@
 
 The homepage presents a verified public profile, four selected projects, writing, and upstream contributions. Chinese lives at `/` and `/blog`; English lives at `/en` and `/en/blog`. Shared components retain the original Portfolio layout, light and dark themes, and interactive geometry.
 
-The blog contains four articles in each language, migrated from Myblog. The English data warehouse essay is a new translation with an explicit translation date and original link. See [the migration guide](./docs/BLOG_MIGRATION.md) and [41 legacy URL mappings](./docs/blog-redirects.json). These changes do not deploy the site or switch production domains.
+The blog contains original and translated posts in both languages. See [the migration guide](./docs/BLOG_MIGRATION.md) and [41 legacy URL mappings](./docs/blog-redirects.json).
 
 ## Preserved capabilities
 
 - Next.js App Router application with light and dark themes
-- shadcn/ui component and block registry with previews and install instructions
-- MDX documentation, blog, RSS, sitemap, and `llms.txt` endpoints
+- Bilingual MDX blog, RSS, sitemap, and `llms.txt` endpoints
 - PWA manifest, SEO metadata, and JSON-LD structured data
 - Command menu, responsive navigation, and shared UI primitives
 
-Portfolio and social information is limited to verified public sources. Other optional personal datasets remain empty. Registry and component documentation retain their original URLs and English content.
+Portfolio and social information is limited to verified public sources. The site does not publish a component registry, template previews, or component documentation. See the [public route audit](./docs/PUBLIC_ROUTE_AUDIT.md) for the allowlist and deployment checks.
 
 ## Getting started
 
@@ -36,28 +35,21 @@ If using Portless, the local host is `https://overme-home.localhost`. Configure 
 
 ```bash
 pnpm lint
-pnpm check-types
 pnpm test:run
-pnpm registry:build
-pnpm registry:validate
 pnpm build
+pnpm check-types
+pnpm check:routes build
 ```
-
-`pnpm registry:build` regenerates registry outputs. Review its generated-file changes carefully and do not include unrelated build artifacts in a commit.
 
 ## Project structure
 
-- `src/registry/` — reusable components, hooks, blocks, examples, and styles
-- `src/features/doc/content/` — MDX blog and component documentation
+- `src/components/ui/` — reusable UI primitives
 - `src/features/portfolio/data/` — localized public profile, selected projects, and open-source stats
 - `src/features/doc/content/blog/{zh,en}/` — articles paired by `translationKey`
 - [`docs/OPEN_SOURCE_STATS.md`](./docs/OPEN_SOURCE_STATS.md) — featured repos and automatic stats refresh
-- `src/config/` — site, registry, and structured-data configuration
-- `docs/PHASE0_AUDIT.md` — retained scope and baseline verification notes
+- `src/config/` — site, public route allowlist, and structured-data configuration
 
-The registry namespace and URL are configured in `src/config/registry.ts` and environment variables. The upstream production registry URL remains unchanged until a separately approved domain migration.
-
-The site defaults to `https://overme.cn`; use `NEXT_PUBLIC_APP_URL` for local or preview builds. Personal pages use separate Chinese and English root layouts so their server-rendered `html lang` is correct. Language switches perform full navigation; the theme preference persists. The component registry has its own shared English root layout.
+The site defaults to `https://overme.cn`; use `NEXT_PUBLIC_APP_URL` for local or preview builds. Personal pages use separate Chinese and English root layouts so their server-rendered `html lang` is correct. Language switches perform full navigation; the theme preference persists.
 
 ## License and attribution
 

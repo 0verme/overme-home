@@ -60,13 +60,22 @@ export async function GET(request: Request) {
       <div tw="absolute flex bottom-16 right-16">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 512 256"
-          width={128}
+          viewBox="0 0 64 64"
+          width={64}
           height={64}
+          fill="none"
         >
           <path
-            fill="currentColor"
-            d="M192 256H64v-64h128v64ZM448 64H320v128h128v64H256V0h192v64ZM64 192H0V64h64v128ZM512 192h-64V64h64v128ZM192 64H64V0h128v64Z"
+            d="m32 9 21 12v22L32 55 11 43V21L32 9Z"
+            stroke="#27272a"
+            strokeLinejoin="round"
+            strokeWidth={2}
+          />
+          <path
+            d="m11 21 21 12 21-12M32 33v22M21.5 15 43 27v12L21.5 27V15Z"
+            stroke="#71717a"
+            strokeLinejoin="round"
+            strokeWidth={1.5}
           />
         </svg>
       </div>

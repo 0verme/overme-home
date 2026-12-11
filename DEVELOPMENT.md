@@ -39,28 +39,18 @@ With Portless, the configured local URL is `https://overme-home.localhost`.
 
 ```bash
 pnpm lint
-pnpm check-types
 pnpm test:run
-pnpm registry:validate
 pnpm build
+pnpm check-types
+pnpm check:routes build
 ```
 
-`pnpm build` runs `pnpm registry:build` first. Registry generation updates files under `public/r/` and other generated outputs; review and restore unrelated generated changes before committing.
+If a production build reports deleted routes from `.next/dev/types`, stop the dev server and remove that generated cache before rebuilding.
 
-## Registry
+## Public routes
 
-The project uses the [shadcn registry](https://ui.shadcn.com/docs/registry). Source definitions live in `src/registry/`; build the registry with:
-
-```bash
-pnpm registry:build
-```
-
-The registry namespace and URL pattern are configurable in `src/config/registry.ts` and `.env.local`. The upstream production registry URL is intentionally unchanged in Phase 0.
-
-## Optional profile features
-
-Portfolio and related feature modules remain available for reuse, but their data starts empty. Add profile details, social links, bookmarks, craft entries, or sponsor data only when you intend to publish them. Review image and media rights before adding assets.
+When adding a public page, endpoint, redirect, rewrite, or `public/` file, review and update [`src/config/public-routes.json`](./src/config/public-routes.json). New blog slugs are derived from the localized MDX content; they do not need individual allowlist entries. Keep component demos internal rather than restoring the upstream registry or template routes. See the [route audit](./docs/PUBLIC_ROUTE_AUDIT.md) and [standalone CI smoke tests](./docs/CI_ARTIFACTS.md).
 
 ## Fork attribution
 
-This repository is a fork of [ncdai/chanhdai.com](https://github.com/ncdai/chanhdai.com). The upstream MIT license, copyright notice, and trademark policy are retained. Phase 0 does not deploy the site or migrate its production domain.
+This repository is a fork of [ncdai/chanhdai.com](https://github.com/ncdai/chanhdai.com). The upstream MIT license, copyright notice, and trademark policy are retained.

@@ -1,17 +1,7 @@
-import {
-  blogPath,
-  dictionaries,
-  homePath,
-  tokensPath,
-  type Locale,
-} from "@/lib/i18n"
-import {
-  PersonalNavigation,
-  type SearchEntry,
-} from "@/components/personal-navigation"
+import { dictionaries, type Locale } from "@/lib/i18n"
+import { PersonalNavigation } from "@/components/personal-navigation"
 import { SiteFooterCad } from "@/components/site-footer-cad"
-import { getBlogPosts } from "@/features/doc/data/documents"
-import { getProjects } from "@/features/portfolio/data/projects"
+import { getPersonalSearchEntries } from "@/features/blog/lib/search-entries"
 
 export function PersonalShell({
   locale,
@@ -21,23 +11,7 @@ export function PersonalShell({
   children: React.ReactNode
 }) {
   const t = dictionaries[locale]
-  const entries: SearchEntry[] = [
-    { title: t.home, href: homePath(locale) },
-    { title: t.blog, href: blogPath(locale) },
-    { title: t.aiUsage, href: tokensPath(locale) },
-    { title: t.work, href: `${homePath(locale)}#projects` },
-    { title: t.about, href: `${homePath(locale)}#hello` },
-    ...getBlogPosts(locale).map((post) => ({
-      title: post.metadata.title,
-      description: post.metadata.description,
-      href: blogPath(locale, post.slug),
-    })),
-    ...getProjects(locale).map((project) => ({
-      title: project.title,
-      description: project.summary,
-      href: `${homePath(locale)}#projects-${project.id}`,
-    })),
-  ]
+  const entries = getPersonalSearchEntries(locale)
   return (
     <div className="group/layout relative isolate">
       <a

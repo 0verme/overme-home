@@ -3,7 +3,7 @@ import "server-only"
 import { unstable_cache } from "next/cache"
 
 import { GITHUB_USERNAME } from "@/config/site"
-import type { Activity } from "@/registry/components/contribution-graph"
+import type { Activity } from "@/components/ui/contribution-graph"
 
 // A third-party activity service must never hold up the personal homepage.
 export const getGitHubContributions = unstable_cache(

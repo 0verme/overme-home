@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest"
 import {
   BLOG_MIGRATION,
   blogRedirects,
-  inheritedArticleRedirects,
   legacyTagRedirect,
 } from "@/lib/blog-redirects"
 import { alternatePath, blogPath } from "@/lib/i18n"
@@ -102,7 +101,6 @@ describe("bilingual publishing and migration", () => {
     expect(
       blogRedirects.find((item) => item.source === "/en/rss.xml")?.destination
     ).toBe("/en/blog/rss")
-    expect(inheritedArticleRedirects).toHaveLength(2)
   })
 
   it("switches the same article and emits canonical language alternatives", () => {

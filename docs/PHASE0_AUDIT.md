@@ -1,5 +1,7 @@
 # Phase 0 audit
 
+Historical record: the Registry and template routes retained in Phase 0 were subsequently retired in the [public route cleanup](./PUBLIC_ROUTE_AUDIT.md).
+
 ## Baseline
 
 - Fork: `0verme/overme-home`
