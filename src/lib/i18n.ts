@@ -8,6 +8,10 @@ export function homePath(locale: Locale) {
   return locale === "en" ? "/en" : "/"
 }
 
+export function bioPath(locale: Locale) {
+  return locale === "en" ? "/en/bio.md" : "/bio.md"
+}
+
 export function tokensPath(locale: Locale) {
   return locale === "en" ? "/en/tokens" : "/tokens"
 }
@@ -38,6 +42,7 @@ export const dictionaries = {
     blog: "文章",
     work: "作品",
     about: "关于",
+    biography: "个人简介",
     search: "搜索",
     searchPlaceholder: "搜索文章、项目或页面…",
     empty: "未找到匹配内容",
@@ -61,6 +66,7 @@ export const dictionaries = {
     blog: "Writing",
     work: "Work",
     about: "About",
+    biography: "Biography",
     search: "Search",
     searchPlaceholder: "Search writing, projects or pages…",
     empty: "No results found",

@@ -3,10 +3,12 @@
   "endpoints": [
     "/about.md",
     "/apple-icon.png",
+    "/bio.md",
     "/blog.md",
     "/blog/rss",
     "/education.md",
     "/en/about.md",
+    "/en/bio.md",
     "/en/blog.md",
     "/en/blog/rss",
     "/en/llms.txt",

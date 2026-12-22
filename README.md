@@ -19,6 +19,10 @@ The blog contains original and translated posts in both languages. See [the migr
 
 Portfolio and social information is limited to verified public sources. The site does not publish a component registry, template previews, or component documentation. See the [public route audit](./docs/PUBLIC_ROUTE_AUDIT.md) for the allowlist and deployment checks.
 
+## Public biography
+
+The Chinese [bio.md](https://overme.cn/bio.md) and [English bio.md](https://overme.cn/en/bio.md) provide short and full bios, account spellings, projects, upstream contributions and selected writing. Both are linked from the homepage and the `llms.txt` index in their language. Edit the copy and article selection in [biography.ts](./src/features/portfolio/lib/biography.ts). The build reads profile links, projects and contribution records from the same data as the homepage.
+
 ## Getting started
 
 Requirements: Node.js 22 or later and pnpm.

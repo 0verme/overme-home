@@ -2,6 +2,7 @@ import { escapeXml } from "@/utils/string"
 
 import { SITE_INFO } from "@/config/site"
 import {
+  bioPath,
   blogPath,
   dictionaries,
   formatDate,
@@ -34,18 +35,43 @@ export function renderBlogMarkdown(post: Doc, locale: Locale) {
   return `# ${post.metadata.title}\n\n${post.metadata.description}\n\n${t.author}: ${post.metadata.author || "0verme"}\n${t.published}: ${post.metadata.createdAt}\n${t.updated}: ${post.metadata.updatedAt}\n${translation}\n${post.content.trim()}\n`
 }
 
-export function renderBlogIndex(locale: Locale) {
-  return `# ${dictionaries[locale].blog}\n\n${getBlogPosts(locale)
+function renderPostLinks(locale: Locale) {
+  return getBlogPosts(locale)
     .map(
       (post) =>
         `- [${post.metadata.title}](${SITE_INFO.url}${blogPath(locale, post.slug)}.md): ${post.metadata.description}`
     )
-    .join("\n")}\n`
+    .join("\n")
+}
+
+export function renderBlogIndex(locale: Locale) {
+  return `# ${dictionaries[locale].blog}\n\n${renderPostLinks(locale)}\n`
 }
 
 export function renderLlmsIndex(locale: Locale) {
   const t = dictionaries[locale]
-  return `# 0verme · ${locale === "zh" ? "见远而行" : "Horizon Joins Journey"}\n\n${t.description}\n\n- [${t.home}](${SITE_INFO.url}${homePath(locale)})\n- [${t.about}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/about.md)\n- [${t.work}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/projects.md)\n- [${t.blog}](${SITE_INFO.url}${locale === "en" ? "/en" : ""}/blog.md)\n- [${t.subscribe}](${SITE_INFO.url}${blogPath(locale)}/rss)\n\n${renderBlogIndex(locale)}\n\nSite source: https://github.com/0verme/overme-home\nBased on https://github.com/ncdai/chanhdai.com (MIT).\n`
+  const base = SITE_INFO.url
+  const prefix = locale === "en" ? "/en" : ""
+  return `# 0verme · ${locale === "zh" ? "见远而行" : "Horizon Joins Journey"}
+
+> ${t.description}
+
+## ${t.home}
+
+- [${t.home}](${base}${homePath(locale)})
+- [${t.biography}](${base}${bioPath(locale)})
+- [${t.about}](${base}${prefix}/about.md)
+- [${t.work}](${base}${prefix}/projects.md)
+- [${t.blog}](${base}${prefix}/blog.md)
+- [${t.subscribe}](${base}${blogPath(locale)}/rss)
+
+## ${t.blog}
+
+${renderPostLinks(locale)}
+
+Site source: https://github.com/0verme/overme-home
+Based on https://github.com/ncdai/chanhdai.com (MIT).
+`
 }
 
 export function renderBlogRss(locale: Locale) {

@@ -168,6 +168,8 @@ async function checkHttp(origin) {
     const headers = await statusOnly(path, 200)
     if (path.startsWith("/og/"))
       assert.match(headers.get("content-type"), /^image\/png\b/)
+    if (path.endsWith("/bio.md"))
+      assert.match(headers.get("content-type"), /^text\/markdown\b/, path)
     if (path === "/vcard")
       assert.match(headers.get("content-type"), /^text\/x-vcard\b/)
   }

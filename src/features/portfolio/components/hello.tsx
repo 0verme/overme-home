@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n"
+import { bioPath, dictionaries, type Locale } from "@/lib/i18n"
 import { Markdown } from "@/components/markdown"
 import { HelloTitle } from "@/features/portfolio/components/hello-title"
 import {
@@ -13,9 +13,16 @@ const ID = "hello"
 export function Hello({ locale = "zh" }: { locale?: Locale }) {
   return (
     <Panel id={ID} className="screen-line-bottom-none">
-      <PanelHeader>
+      <PanelHeader className="flex items-center justify-between gap-2">
         <h2 className="sr-only">{locale === "zh" ? "关于我" : "About"}</h2>
         <HelloTitle locale={locale} />
+        <a
+          href={bioPath(locale)}
+          type="text/markdown"
+          className="inline-flex min-h-8 items-center text-sm text-muted-foreground link-underline hover:text-foreground"
+        >
+          {dictionaries[locale].biography} · bio.md
+        </a>
       </PanelHeader>
 
       <PanelContent>
